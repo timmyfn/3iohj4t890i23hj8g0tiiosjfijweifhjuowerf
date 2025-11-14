@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>🐱‍👤</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 960px;
+      background: radial-gradient(circle at top, rgba(56,189,248,.12), transparent 55%) #020617;
+      border-radius: 18px;
+      border: 1px solid rgba(148,163,184,.4);
+      padding: 24px 20px 20px;
+      box-shadow: 0 24px 60px rgba(15,23,42,.9);
+    }
+
+    /* NEW: Tabs */
+    .tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.9);
+      border: 1px solid rgba(148,163,184,.5);
+      margin-bottom: 16px;
+    }
+    .tab-button {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-weight: 500;
+      background: transparent;
+      color: #9ca3af;
+    }
+    .tab-button.active {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    h1 span.icon {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(94,234,212,.8);
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      background: rgba(15,23,42,.85);
+    }
+    p.desc {
+      margin-top: 6px;
+      margin-bottom: 18px;
+      color: #9ca3af;
+      font-size: 0.92rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.4);
+      background: rgba(15,23,42,.92);
+      color: #e5e7eb;
+      padding: 10px 12px;
+      resize: vertical;
+      font-family: monospace;
+      font-size: 0.84rem;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.5);
+    }
+
+    .upload-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .upload-row button {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-weight: 500;
+      background: rgba(15,23,42,1);
+      color: #e5e7eb;
+      border: 1px solid rgba(148,163,184,.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .services {
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,.45);
+      background: rgba(15,23,42,.9);
+      padding: 10px 10px 4px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 26px minmax(110px, 0.35fr) minmax(180px, 1fr);
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .service-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .service-name {
+      font-weight: 500;
+    }
+    .service-url {
+      color: #9ca3af;
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+
+    .btn-row {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #startBtn {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+    }
+
+    #clearBtn, #dedupeBtn {
+      background: rgba(15,23,42,1);
+      color: #e5e7eb;
+      border: 1px solid rgba(148,163,184,.7);
+    }
+
+    #gatherBtn {
+      background: rgba(15,23,42,1);
+      color: #e5e7eb;
+      border: 1px solid rgba(148,163,184,.7);
+    }
+
+    .status-line {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #9ca3af;
+    }
+
+    .error {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #fecaca;
+    }
+
+    .stats {
+      margin-top: 14px;
+      border-top: 1px dashed rgba(148,163,184,.5);
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .stat-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.95);
+      border: 1px solid rgba(148,163,184,.55);
+    }
+    .stat-pill span.label {
+      color: #9ca3af;
+      margin-right: 4px;
+    }
+
+    .downloads {
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+    .downloads a {
+      display: inline-flex;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.7);
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      background: rgba(15,23,42,.9);
+    }
+
+    /* ===== Modal Styling ===== */
+    .modal-overlay {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.55);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    }
+
+    .modal-box {
+      width: 90%;
+      max-width: 380px;
+      padding: 22px;
+      background: #0f172a;
+      border: 1px solid rgba(148,163,184,.5);
+      border-radius: 16px;
+      box-shadow: 0 0 35px rgba(0,0,0,0.45);
+    }
+
+    .modal-title {
+      margin:0 0 12px 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color:#e5e7eb;
+    }
+
+    .modal-label {
+      display:block;
+      margin-bottom:6px;
+      color:#cbd5e1;
+      font-size:0.9rem;
+    }
+
+    .modal-input {
+      width:100%;
+      padding:8px 12px;
+      border-radius:10px;
+      background:#1e293b;
+      border:1px solid rgba(148,163,184,.4);
+      color:#e5e7eb;
+      font-size:0.9rem;
+      margin-bottom:18px;
+    }
+    .modal-input:focus {
+      outline:none;
+      border-color:#38bdf8;
+      box-shadow:0 0 0 1px rgba(56,189,248,.5);
+    }
+
+    .modal-buttons {
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+    }
+
+    .modal-btn {
+      padding:8px 16px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:500;
+      font-size:0.9rem;
+    }
+
+    .modal-btn.cancel {
+      background:#1e293b;
+      color:#e5e7eb;
+      border:1px solid rgba(148,163,184,.6);
+    }
+
+    .modal-btn.confirm {
+      background:linear-gradient(135deg, #22c55e, #4ade80);
+      color:#022c22;
+    }
+
+    /* Email organiser proxy type indicators */
+    .proxy-types {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .proxy-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+    .proxy-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(248,250,252,0.8); /* white outline */
+      background: transparent;
+      box-shadow: none;
+      transition: all 0.15s ease-out;
+    }
+    .proxy-dot.http-active {
+      border-color: #38bdf8;
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56,189,248,0.8);
+    }
+    .proxy-dot.socks4-active {
+      border-color: #22c55e;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34,197,94,0.8);
+    }
+    .proxy-dot.socks5-active {
+      border-color: #a855f7;
+      background: #a855f7;
+      box-shadow: 0 0 8px rgba(168,85,247,0.8);
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 18px 14px 16px; }
+      .service-row { grid-template-columns: 24px 1fr; }
+      .service-url { grid-column: 2 / span 1; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="card">
+
+  <!-- NEW: Tabs -->
+  <div class="tabs">
+    <button class="tab-button active" data-tab="proxiesTab">Proxies</button>
+    <button class="tab-button" data-tab="mailsTab">Mails</button>
+    <button class="tab-button" data-tab="emailOrgTab">Check For Bonuses</button>
+  </div>
+
+  <!-- PROXIES TAB (EXISTING UI MOVED HERE, UNCHANGED) -->
+  <div id="proxiesTab" class="tab-content active">
+
+    <h1>
+      <span class="icon">🔎</span>
+      Proxy Checker
+    </h1>
+
+    <p class="desc">
+      Paste or upload proxies (<code>ip:port</code>, <code>http://ip:port</code>,
+      <code>https://ip:port</code>). The tool dedupes, cleans, and tests them.
+    </p>
+
+    <!-- PROXY INPUT -->
+    <label for="proxiesInput">Proxies (one per line)</label>
+    <textarea id="proxiesInput"></textarea>
+
+    <!-- UPLOAD BUTTON -->
+    <div class="upload-row">
+      <button id="uploadBtn">Upload .txt file</button>
+      <input id="fileInput" type="file" accept=".txt" style="display:none">
+      <span style="font-size:0.8rem;color:#9ca3af;">
+        Upload a .txt file containing proxies.
+      </span>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section-title">Services to test</div>
+    <div class="services" id="servicesContainer"></div>
+
+    <!-- BUTTON ROW -->
+    <div class="btn-row">
+      <button id="startBtn"><span class="icon">▶</span>Start checking</button>
+
+      <!-- REMOVE DUPLICATES BUTTON -->
+      <button id="dedupeBtn">Remove duplicates</button>
+
+      <button id="clearBtn">Clear proxies</button>
+
+      <!-- GATHER ONLINE BUTTON -->
+      <button id="gatherBtn"><span class="icon">🌐</span>Gather Online</button>
+    </div>
+
+    <div class="status-line" id="statusText">Idle.</div>
+    <div class="error" id="errorText"></div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-pill">
+        <span class="label">Total:</span><span id="totalProxies">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="label">Working:</span><span id="workingProxies">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="label">Bad:</span><span id="badProxies">0</span>
+      </div>
+      <!-- NEW: UNCHECKED -->
+      <div class="stat-pill">
+        <span class="label">Unchecked:</span><span id="uncheckedProxies">0</span>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="downloads">
+      <strong>Result files:</strong>
+      <div id="downloadsList">
+        <span style="color:#6b7280;font-size:0.82rem;">(Will appear after testing.)</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAILS TAB (NEW UI) -->
+  <div id="mailsTab" class="tab-content">
+
+    <h1>
+      <span class="icon">📧</span>
+      Mail Filter / Dedupe
+    </h1>
+
+    <p class="desc">
+      Paste or upload emails (one per line). Use the buttons below to remove duplicates,
+      filter by domains, or split the list into multiple files.
+    </p>
+
+    <!-- MAIL INPUT -->
+    <label for="mailsInput">Mails (one per line)</label>
+    <textarea id="mailsInput"></textarea>
+
+    <!-- MAIL UPLOAD BUTTON -->
+    <div class="upload-row">
+      <button id="mailsUploadBtn">Upload .txt file</button>
+      <input id="mailsFileInput" type="file" accept=".txt" style="display:none">
+      <span style="font-size:0.8rem;color:#9ca3af;">
+        Upload a .txt file containing emails.
+      </span>
+    </div>
+
+    <!-- MAIL DOMAINS -->
+    <div class="section-title">Mail domains to keep</div>
+    <div class="services" id="mailDomainsContainer">
+      <div class="service-row">
+        <input type="checkbox" class="mail-domain-checkbox" data-domain="hotmail.com" checked>
+        <div class="service-name">hotmail.com</div>
+        <div class="service-url">hotmail.com</div>
+      </div>
+      <div class="service-row">
+        <input type="checkbox" class="mail-domain-checkbox" data-domain="hotmail.co.uk" checked>
+        <div class="service-name">hotmail.co.uk</div>
+        <div class="service-url">hotmail.co.uk</div>
+      </div>
+      <div class="service-row">
+        <input type="checkbox" class="mail-domain-checkbox" data-domain="outlook.com" checked>
+        <div class="service-name">outlook.com</div>
+        <div class="service-url">outlook.com</div>
+      </div>
+      <div class="service-row">
+        <input type="checkbox" class="mail-domain-checkbox" data-domain="outlook.co.uk" checked>
+        <div class="service-name">outlook.co.uk</div>
+        <div class="service-url">outlook.co.uk</div>
+      </div>
+      <div class="service-row">
+        <input type="checkbox" class="mail-domain-checkbox" data-domain="live.com" checked>
+        <div class="service-name">live.com</div>
+        <div class="service-url">live.com</div>
+      </div>
+      <div class="service-row">
+        <input type="checkbox" class="mail-domain-checkbox" data-domain="live.co.uk" checked>
+        <div class="service-name">live.co.uk</div>
+        <div class="service-url">live.co.uk</div>
+      </div>
+    </div>
+
+    <!-- MAIL BUTTONS -->
+    <div class="btn-row">
+      <button id="mailDedupeBtn">Del Duplicates</button>
+      <button id="mailFilterBtn">Filter</button>
+      <button id="mailDedupeFilterBtn">Del Duplicates + Filter</button>
+      <button id="mailSplitBtn">Split File</button>
+    </div>
+
+    <div class="status-line" id="mailStatusText">Idle.</div>
+    <div class="error" id="mailErrorText"></div>
+
+  </div>
+
+  <!-- EMAIL ORGANISER TAB -->
+  <div id="emailOrgTab" class="tab-content">
+
+    <h1>
+      <span class="icon">📨</span>
+      Email Searcher (CHECKING ALL OF MY ACCOUNTS FOR A BONUS)
+    </h1>
+
+    <p class="desc">
+      Paste or import email lines (e.g. <code>email@example.com:password</code> one per line),
+      choose a proxy type, attach a proxy list, and use Start/Stop to control processing.
+      Backend login/sending logic is <strong>not</strong> implemented here — you plug it in later.
+    </p>
+
+    <!-- EMAILS INPUT -->
+    <label for="emailOrgEmailsInput">Emails (one per line)</label>
+    <textarea id="emailOrgEmailsInput"></textarea>
+
+    <!-- IMPORT BUTTONS -->
+    <div class="upload-row">
+      <button id="emailOrgImportEmailsBtn">Import Emails (.txt)</button>
+      <input id="emailOrgEmailsFile" type="file" accept=".txt" style="display:none">
+
+      <button id="emailOrgImportProxiesBtn">Import Proxies (.txt)</button>
+      <input id="emailOrgProxiesFile" type="file" accept=".txt" style="display:none">
+    </div>
+
+    <!-- PROXY TYPE INDICATORS (SINGLE SELECT) -->
+    <div class="section-title">Proxy type (select one)</div>
+    <div class="proxy-types">
+      <div class="proxy-type" data-proxy-type="http">
+        <div id="proxyDotHttp" class="proxy-dot"></div>
+        <span>HTTP/S</span>
+      </div>
+      <div class="proxy-type" data-proxy-type="socks4">
+        <div id="proxyDotSocks4" class="proxy-dot"></div>
+        <span>SOCKS4</span>
+      </div>
+      <div class="proxy-type" data-proxy-type="socks5">
+        <div id="proxyDotSocks5" class="proxy-dot"></div>
+        <span>SOCKS5</span>
+      </div>
+    </div>
+
+    <!-- START / STOP -->
+    <div class="btn-row">
+      <button id="emailOrgStartBtn">Start</button>
+    </div>
+
+    <div class="status-line" id="emailOrgStatusText">Idle.</div>
+    <div class="error" id="emailOrgErrorText"></div>
+
+  </div>
+
+  <!-- SPLIT FILE MODAL -->
+  <div id="splitModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <h2 class="modal-title">Split Mail List</h2>
+
+      <label class="modal-label">Lines per file</label>
+      <input id="splitLinesInput" type="number" min="1" class="modal-input" placeholder="e.g., 5000">
+
+      <div class="modal-buttons">
+        <button id="splitCancelBtn" class="modal-btn cancel">Cancel</button>
+        <button id="splitConfirmBtn" class="modal-btn confirm">Split</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // YOUR SERVICES LIST (unchanged)
+  const SERVICES = [
+    {
+      name: "Google",
+      url: "https://www.google.com/",
+      selected: true
+    },
+    {
+      name: "TikTok",
+      url: "https://www.tiktok.com/en-GB/",
+      selected: true
+    },
+    {
+      name: "JustEat",
+      url: "https://www.just-eat.co.uk/",
+      selected: true
+    },
+    {
+      name: "UberEats",
+      url: "https://www.ubereats.com/",
+      selected: true
+    },
+    {
+      name: "DisneyPlus",
+      url: "https://www.disneyplus.com/en-gb",
+      selected: true
+    },
+    {
+      name: "EpicGames",
+      url: "https://store.epicgames.com/en-US",
+      selected: true
+    },
+    {
+      name: "Discord",
+      url: "https://discord.com/",
+      selected: true
+    },
+    {
+      name: "PayPal",
+      url: "https://www.paypal.com/uk/home",
+      selected: true
+    },
+    {
+      name: "Outlook",
+      url: "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook/",
+      selected: true
+    },
+
+  ];
+
+  // ELEMENTS (PROXIES)
+  const servicesContainer = document.getElementById("servicesContainer");
+  const proxiesInput = document.getElementById("proxiesInput");
+  const startBtn = document.getElementById("startBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const dedupeBtn = document.getElementById("dedupeBtn");
+  const gatherBtn = document.getElementById("gatherBtn");
+  const uploadBtn = document.getElementById("uploadBtn");
+  const fileInput = document.getElementById("fileInput");
+
+  const statusText = document.getElementById("statusText");
+  const errorText = document.getElementById("errorText");
+  const totalSpan = document.getElementById("totalProxies");
+  const workingSpan = document.getElementById("workingProxies");
+  const badSpan = document.getElementById("badProxies");
+  const uncheckedSpan = document.getElementById("uncheckedProxies"); // NEW
+  const downloadsList = document.getElementById("downloadsList");
+
+  // BUILD SERVICES LIST
+  SERVICES.forEach((svc, idx) => {
+    const row = document.createElement("div");
+    row.className = "service-row";
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!svc.selected;
+    cb.dataset.index = idx;
+
+    const nameDiv = document.createElement("div");
+    nameDiv.className = "service-name";
+    nameDiv.textContent = svc.name;
+
+    const urlDiv = document.createElement("div");
+    urlDiv.className = "service-url";
+    urlDiv.textContent = svc.url;
+
+    row.appendChild(cb);
+    row.appendChild(nameDiv);
+    row.appendChild(urlDiv);
+    servicesContainer.appendChild(row);
+  });
+
+  function getSelectedServices() {
+    return [...servicesContainer.querySelectorAll("input[type=checkbox]")].map(cb => {
+      const svc = SERVICES[cb.dataset.index];
+      return { name: svc.name, url: svc.url, selected: cb.checked };
+    });
+  }
+
+  function setLoading(isLoading) {
+    startBtn.disabled = isLoading;
+    clearBtn.disabled = isLoading;
+    dedupeBtn.disabled = isLoading;
+    uploadBtn.disabled = isLoading;
+    fileInput.disabled = isLoading;
+    gatherBtn.disabled = isLoading;
+  }
+
+  // NEW: live update total + unchecked while typing/pasting
+  proxiesInput.addEventListener("input", () => {
+    const lines = proxiesInput.value.split(/\r?\n/).filter(l => l.trim());
+    const total = lines.length;
+    totalSpan.textContent = total;
+
+    const working = parseInt(workingSpan.textContent) || 0;
+    const bad = parseInt(badSpan.textContent) || 0;
+    uncheckedSpan.textContent = Math.max(total - (working + bad), 0);
+  });
+
+  clearBtn.addEventListener("click", () => {
+    proxiesInput.value = "";
+    totalSpan.textContent = "0";
+    workingSpan.textContent = "0";
+    badSpan.textContent = "0";
+    uncheckedSpan.textContent = "0"; // NEW
+    errorText.textContent = "";
+    statusText.textContent = "Cleared. Idle.";
+    downloadsList.innerHTML =
+      '<span style="color:#6b7280;font-size:0.82rem;">(Will appear after testing.)</span>';
+  });
+
+  uploadBtn.addEventListener("click", () => fileInput.click());
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      proxiesInput.value = e.target.result || "";
+      const lines = proxiesInput.value.split(/\r?\n/).filter(l => l.trim());
+      const total = lines.length;
+      totalSpan.textContent = total;
+      workingSpan.textContent = "0";
+      badSpan.textContent = "0";
+      uncheckedSpan.textContent = total; // NEW
+      statusText.textContent = "Loaded from file.";
+    };
+    reader.readAsText(file);
+  });
+
+  /** REMOVE DUPLICATES BUTTON **/
+  dedupeBtn.addEventListener("click", () => {
+    let lines = proxiesInput.value.split(/\r?\n/);
+
+    const cleaned = [];
+    const seen = new Set();
+
+    for (let raw of lines) {
+      let s = raw.trim();
+      if (!s) continue;
+
+      if (s.startsWith("http://")) s = s.slice(7);
+      if (s.startsWith("https://")) s = s.slice(8);
+
+      s = s.replace(/\/+$/, "");
+
+      if (!s.includes(":")) continue;
+
+      if (!seen.has(s)) {
+        seen.add(s);
+        cleaned.push(s);
+      }
+    }
+
+    proxiesInput.value = cleaned.join("\n");
+    const total = cleaned.length;
+    totalSpan.textContent = total;
+
+    const working = parseInt(workingSpan.textContent) || 0;
+    const bad = parseInt(badSpan.textContent) || 0;
+    uncheckedSpan.textContent = Math.max(total - (working + bad), 0); // NEW
+
+    statusText.textContent = `Removed duplicates. ${cleaned.length} unique proxies remain.`;
+  });
+
+  /** GATHER ONLINE FUNCTIONALITY (unchanged) **/
+  gatherBtn.addEventListener("click", async () => {
+    setLoading(true);
+    statusText.textContent = "Gathering proxies from online sources...";
+    errorText.textContent = "";
+
+    try {
+      const response = await fetch("/gather_proxies", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        const proxies = result.proxies;
+        proxiesInput.value = proxies.join("\n");
+        const total = proxies.length;
+        totalSpan.textContent = total;
+        workingSpan.textContent = "0";
+        badSpan.textContent = "0";
+        uncheckedSpan.textContent = total; // NEW
+        statusText.textContent = `Successfully gathered ${proxies.length} unique proxies from online sources!`;
+
+        // Update button appearance to show success
+        gatherBtn.style.background = "linear-gradient(135deg, #3b82f6, #1d4ed8)";
+        gatherBtn.innerHTML = '<span class="icon">✅</span>Gathered Online';
+      } else {
+        errorText.textContent = `Error gathering proxies: ${result.error}`;
+        statusText.textContent = "Error gathering proxies.";
+      }
+    } catch (error) {
+      console.error("Error gathering proxies:", error);
+      errorText.textContent = "Network error while gathering proxies. Please check your connection.";
+      statusText.textContent = "Error gathering proxies.";
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  /** START CHECKING **/
+  startBtn.addEventListener("click", async () => {
+    const proxies = proxiesInput.value;
+    const services = getSelectedServices();
+
+    errorText.textContent = "";
+    downloadsList.innerHTML = "";
+    workingSpan.textContent = "0";
+    badSpan.textContent = "0";
+
+    if (!proxies.trim()) {
+      errorText.textContent = "Please paste or upload proxies.";
+      return;
+    }
+
+    if (!services.some(s => s.selected)) {
+      errorText.textContent = "Select at least one service.";
+      return;
+    }
+
+    const rawLines = proxies.split(/\r?\n/).filter(l => l.trim());
+    const total = rawLines.length;
+    totalSpan.textContent = total;
+    uncheckedSpan.textContent = total; // NEW
+
+    setLoading(true);
+    statusText.textContent = "Checking...";
+
+    try {
+      const resp = await fetch("/check_stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ proxies, services })
+      });
+
+      if (!resp.ok) {
+        let msg = "Server error.";
+        try {
+          const j = await resp.json();
+          if (j.error) msg = j.error;
+        } catch {}
+        errorText.textContent = msg;
+        statusText.textContent = "Error.";
+        setLoading(false);
+        return;
+      }
+
+      if (!resp.body) {
+        errorText.textContent = "Streaming not supported.";
+        setLoading(false);
+        return;
+      }
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buffer = "";
+
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, {stream:true});
+        const lines = buffer.split("\n");
+        buffer = lines.pop();
+
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) continue;
+
+          const parts = line.split(" ");
+          const tag = parts[0];
+          const rest = parts.slice(1);
+
+          if (tag === "TOTAL") {
+            totalSpan.textContent = rest[0];
+          }
+          else if (tag === "UPDATE") {
+            const checked = parseInt(rest[0]);
+            const working = parseInt(rest[1]);
+            const bad = parseInt(rest[2]);
+
+            workingSpan.textContent = working;
+            badSpan.textContent = bad;
+
+            const totalNow = parseInt(totalSpan.textContent) || 0;
+            uncheckedSpan.textContent = Math.max(totalNow - (working + bad), 0); // NEW
+
+            statusText.textContent =
+              `Checking... ${checked}/${totalSpan.textContent}`;
+          }
+          else if (tag === "FILES") {
+            const fileStr = rest.join(" ");
+            const files = fileStr.split(",").filter(Boolean);
+            downloadsList.innerHTML = "";
+            files.forEach(fname => {
+              const a = document.createElement("a");
+              a.href = "/download/" + encodeURIComponent(fname);
+              a.download = fname;
+              a.innerHTML = "⭳ " + fname;
+              downloadsList.appendChild(a);
+            });
+          }
+          else if (tag === "DONE") {
+            statusText.textContent = "Finished.";
+            uncheckedSpan.textContent = "0"; // NEW
+          }
+        }
+      }
+    }
+    catch (err) {
+      console.error(err);
+      errorText.textContent = "Network/server error.";
+      statusText.textContent = "Error.";
+    }
+    finally {
+      setLoading(false);
+    }
+  });
+
+  /* ===========================
+     NEW: TABS + MAILS LOGIC
+     =========================== */
+
+  // Tabs
+  const tabButtons = document.querySelectorAll(".tab-button");
+  const tabContents = document.querySelectorAll(".tab-content");
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.tab;
+      tabButtons.forEach(b => b.classList.remove("active"));
+      tabContents.forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(targetId).classList.add("active");
+    });
+  });
+
+  // MAIL ELEMENTS
+  const mailsInput = document.getElementById("mailsInput");
+  const mailsUploadBtn = document.getElementById("mailsUploadBtn");
+  const mailsFileInput = document.getElementById("mailsFileInput");
+  const mailStatusText = document.getElementById("mailStatusText");
+  const mailErrorText = document.getElementById("mailErrorText");
+  const mailDedupeBtn = document.getElementById("mailDedupeBtn");
+  const mailFilterBtn = document.getElementById("mailFilterBtn");
+  const mailDedupeFilterBtn = document.getElementById("mailDedupeFilterBtn");
+  const mailSplitBtn = document.getElementById("mailSplitBtn");
+
+  function getMailLines() {
+    return mailsInput.value
+      .split(/\r?\n/)
+      .map(l => l.trim())
+      .filter(l => l.length > 0);
+  }
+
+  function setMailLines(lines) {
+    mailsInput.value = lines.join("\n");
+  }
+
+  function getSelectedMailDomains() {
+    return [...document.querySelectorAll(".mail-domain-checkbox")]
+      .filter(cb => cb.checked)
+      .map(cb => cb.dataset.domain.toLowerCase());
+  }
+
+  function dedupeMailsInPlace() {
+    const lines = getMailLines();
+    const seen = new Set();
+    const deduped = [];
+
+    for (const line of lines) {
+      if (!seen.has(line)) {
+        seen.add(line);
+        deduped.push(line);
+      }
+    }
+
+    setMailLines(deduped);
+    mailErrorText.textContent = "";
+    mailStatusText.textContent = `Removed duplicates. ${deduped.length} unique lines remain.`;
+  }
+
+  function filterMailsInPlace() {
+    const lines = getMailLines();
+    const domains = getSelectedMailDomains();
+
+    if (domains.length === 0) {
+      mailErrorText.textContent = "Please select at least one domain to filter by.";
+      return;
+    }
+
+    const filtered = lines.filter(line => {
+      const lower = line.toLowerCase();
+      return domains.some(dom => lower.includes(dom));
+    });
+
+    setMailLines(filtered);
+    mailErrorText.textContent = "";
+    mailStatusText.textContent = `Filtered. ${filtered.length} lines match selected domains.`;
+  }
+
+  // MAIL EVENTS
+  mailsUploadBtn.addEventListener("click", () => mailsFileInput.click());
+
+  mailsFileInput.addEventListener("change", () => {
+    const file = mailsFileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      mailsInput.value = e.target.result || "";
+      mailStatusText.textContent = "Loaded mails from file.";
+      mailErrorText.textContent = "";
+    };
+    reader.readAsText(file);
+  });
+
+  mailDedupeBtn.addEventListener("click", () => {
+    dedupeMailsInPlace(); // modifies textarea in-place
+  });
+
+  mailFilterBtn.addEventListener("click", () => {
+    filterMailsInPlace(); // modifies textarea in-place
+  });
+
+  mailDedupeFilterBtn.addEventListener("click", () => {
+    dedupeMailsInPlace();
+    filterMailsInPlace();
+  });
+
+  /* ===========================
+     MAIL SPLIT FILE FEATURE
+     =========================== */
+
+  const splitModal = document.getElementById("splitModal");
+  const splitLinesInput = document.getElementById("splitLinesInput");
+  const splitCancelBtn = document.getElementById("splitCancelBtn");
+  const splitConfirmBtn = document.getElementById("splitConfirmBtn");
+
+  // Show modal
+  mailSplitBtn.addEventListener("click", () => {
+    splitLinesInput.value = "";
+    mailErrorText.textContent = "";
+    mailStatusText.textContent = "Idle.";
+    splitModal.style.display = "flex";
+  });
+
+  // Hide modal
+  splitCancelBtn.addEventListener("click", () => {
+    splitModal.style.display = "none";
+  });
+
+  // Download helper
+  function downloadTextFile(filename, text) {
+    const blob = new Blob([text], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  // Confirm split
+  splitConfirmBtn.addEventListener("click", () => {
+    const n = parseInt(splitLinesInput.value);
+
+    if (!n || n < 1) {
+      mailErrorText.textContent = "Please enter a valid number.";
+      return;
+    }
+
+    // Step 1: dedupe first
+    const lines = getMailLines();
+    const seen = new Set();
+    const deduped = [];
+
+    for (const line of lines) {
+      if (!seen.has(line)) {
+        seen.add(line);
+        deduped.push(line);
+      }
+    }
+
+    if (deduped.length === 0) {
+      mailErrorText.textContent = "No valid mails to split.";
+      splitModal.style.display = "none";
+      return;
+    }
+
+    // Step 2: chunk into files
+    let fileIndex = 1;
+    for (let i = 0; i < deduped.length; i += n) {
+      const chunk = deduped.slice(i, i + n).join("\n");
+      const filename = `${n}lines_${fileIndex}.txt`;
+      downloadTextFile(filename, chunk);
+      fileIndex++;
+    }
+
+    mailStatusText.textContent =
+      `Split into ${fileIndex - 1} file(s).`;
+    splitModal.style.display = "none";
+  });
+
+  /* ===========================
+     EMAIL ORGANISER LOGIC
+     =========================== */
+
+  const emailOrgEmailsInput = document.getElementById("emailOrgEmailsInput");
+  const emailOrgImportEmailsBtn = document.getElementById("emailOrgImportEmailsBtn");
+  const emailOrgEmailsFile = document.getElementById("emailOrgEmailsFile");
+
+  const emailOrgImportProxiesBtn = document.getElementById("emailOrgImportProxiesBtn");
+  const emailOrgProxiesFile = document.getElementById("emailOrgProxiesFile");
+
+  const emailOrgStatusText = document.getElementById("emailOrgStatusText");
+  const emailOrgErrorText = document.getElementById("emailOrgErrorText");
+  const emailOrgStartBtn = document.getElementById("emailOrgStartBtn");
+
+  const proxyDotHttp = document.getElementById("proxyDotHttp");
+  const proxyDotSocks4 = document.getElementById("proxyDotSocks4");
+  const proxyDotSocks5 = document.getElementById("proxyDotSocks5");
+
+  let emailOrgProxies = [];
+  let emailOrgRunning = false;
+  let emailOrgIntervalId = null;
+  let emailOrgCurrentIndex = 0;
+  let emailOrgProxyType = null; // "http", "socks4", "socks5"
+
+  function getEmailOrgLines() {
+    return emailOrgEmailsInput.value
+      .split(/\r?\n/)
+      .map(l => l.trim())
+      .filter(l => l.length > 0);
+  }
+
+  // Single-select proxy type circles
+  const proxyTypeContainers = document.querySelectorAll('.proxy-type');
+
+  function updateProxyDots() {
+    proxyDotHttp.classList.remove('http-active');
+    proxyDotSocks4.classList.remove('socks4-active');
+    proxyDotSocks5.classList.remove('socks5-active');
+
+    if (emailOrgProxyType === 'http') {
+      proxyDotHttp.classList.add('http-active');
+    } else if (emailOrgProxyType === 'socks4') {
+      proxyDotSocks4.classList.add('socks4-active');
+    } else if (emailOrgProxyType === 'socks5') {
+      proxyDotSocks5.classList.add('socks5-active');
+    }
+  }
+
+  proxyTypeContainers.forEach(container => {
+    container.addEventListener('click', () => {
+      const selected = container.getAttribute('data-proxy-type');
+      emailOrgProxyType = selected;
+      updateProxyDots();
+    });
+  });
+
+  // Import Emails
+  emailOrgImportEmailsBtn.addEventListener("click", () => {
+    emailOrgEmailsFile.click();
+  });
+
+  emailOrgEmailsFile.addEventListener("change", () => {
+    const file = emailOrgEmailsFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      emailOrgEmailsInput.value = e.target.result || "";
+      emailOrgStatusText.textContent = "Loaded emails from file.";
+      emailOrgErrorText.textContent = "";
+    };
+    reader.readAsText(file);
+  });
+
+  // Import Proxies
+  emailOrgImportProxiesBtn.addEventListener("click", () => {
+    emailOrgProxiesFile.click();
+  });
+
+  emailOrgProxiesFile.addEventListener("change", () => {
+    const file = emailOrgProxiesFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const lines = (e.target.result || "")
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l.length > 0);
+      emailOrgProxies = lines;
+      emailOrgStatusText.textContent = `Loaded ${lines.length} proxies for organiser.`;
+      emailOrgErrorText.textContent = "";
+    };
+    reader.readAsText(file);
+  });
+
+  // Start/Stop logic (no real login/send code – just where you hook it)
+  emailOrgStartBtn.addEventListener("click", () => {
+    if (!emailOrgRunning) {
+      const emails = getEmailOrgLines();
+      if (emails.length === 0) {
+        emailOrgErrorText.textContent = "Please paste or import emails first.";
+        return;
+      }
+      if (emailOrgProxies.length === 0) {
+        emailOrgErrorText.textContent = "Please import proxies.";
+        return;
+      }
+      if (!emailOrgProxyType) {
+        emailOrgErrorText.textContent = "Please select a proxy type.";
+        return;
+      }
+
+      emailOrgRunning = true;
+      emailOrgStartBtn.textContent = "Stop";
+      emailOrgErrorText.textContent = "";
+      emailOrgStatusText.textContent =
+        "Running (demo only). This is where you call your backend/login/sending logic.";
+
+      emailOrgCurrentIndex = 0;
+
+      // 🔧 This is just a demo loop. Replace the inside with your real logic.
+      emailOrgIntervalId = setInterval(() => {
+        if (!emailOrgRunning) return;
+        if (emailOrgCurrentIndex >= emails.length) {
+          clearInterval(emailOrgIntervalId);
+          emailOrgIntervalId = null;
+          emailOrgRunning = false;
+          emailOrgStartBtn.textContent = "Start";
+          emailOrgStatusText.textContent = "Finished processing all emails (demo).";
+          return;
+        }
+
+        const currentLine = emails[emailOrgCurrentIndex];
+        const currentProxy = emailOrgProxies[emailOrgCurrentIndex % emailOrgProxies.length];
+
+        // 🧠 PLACEHOLDER:
+        // Here is where you would send a request to your backend
+        // to handle login/sending for this email+proxy combination.
+        //
+        // Example shape (you implement the Flask route yourself):
+        //
+        // fetch("/email_org_handle", {
+        //   method: "POST",
+        //   headers: { "Content-Type": "application/json" },
+        //   body: JSON.stringify({
+        //     line: currentLine,       // e.g. "email:password"
+        //     proxy: currentProxy,
+        //     proxy_type: emailOrgProxyType
+        //   })
+        // });
+
+        emailOrgStatusText.textContent =
+          `Processing ${emailOrgCurrentIndex + 1}/${emails.length} (demo only)...`;
+
+        emailOrgCurrentIndex++;
+      }, 300); // adjust delay as you like
+
+    } else {
+      // Stop
+      emailOrgRunning = false;
+      if (emailOrgIntervalId) {
+        clearInterval(emailOrgIntervalId);
+        emailOrgIntervalId = null;
+      }
+      emailOrgStartBtn.textContent = "Start";
+      emailOrgStatusText.textContent = "Stopped by user.";
+    }
+  });
+</script>
+
+</body>
+</html>
